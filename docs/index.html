@@ -1,0 +1,630 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#07080C" />
+  <meta name="description" content="EarthQuake v1.4.0 por High Under Productions (HUP) — Reprodutor de música sem anúncios, modo offline, playlist mixada, equalizador de 10 bandas e letras sincronizadas para Windows e Android." />
+  <title>EarthQuake · Download Oficial | High Under Productions (HUP)</title>
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <link rel="apple-touch-icon" href="./icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=DM+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07080c;
+      --surface: #0e1017;
+      --surface-2: #151822;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --accent: #ffffff;
+      --ice: #38bdf8;
+      --warn: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(900px 460px at 18% -10%, rgba(56, 189, 248, 0.12), transparent 65%),
+        radial-gradient(700px 420px at 88% 0%, rgba(255, 255, 255, 0.06), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand img.app-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      object-fit: cover;
+      background: #07080c;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+    .brand h1 {
+      margin: 0;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+    .brand p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .hup-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #e4e4e7;
+    }
+    .hup-badge img {
+      height: 14px;
+      width: auto;
+      mix-blend-mode: screen;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 40px 0 28px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; padding-top: 28px; }
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .ver {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .ver .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--ice);
+    }
+    .hero h2 {
+      margin: 0 0 12px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(32px, 4.6vw, 48px);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      line-height: 1.04;
+    }
+    .hero p {
+      margin: 0;
+      max-width: 620px;
+      color: #d4d4d8;
+      font-size: 15px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .hero-btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .hero-btn-primary { background: #ffffff; color: #000000; }
+    .hero-btn-outline { background: var(--surface-2); color: #ffffff; border: 1px solid var(--border-strong); }
+
+    .hero-card {
+      background: linear-gradient(155deg, rgba(56, 189, 248, 0.09), rgba(14, 16, 23, 0.96) 55%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .hero-card-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .hero-card-head img {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .hero-card-head strong { display: block; font-size: 15px; }
+    .hero-card-head span { font-size: 12px; color: var(--muted); }
+    .spec-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 12.5px;
+      color: #e4e4e7;
+    }
+    .spec-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .spec-list span:last-child {
+      font-family: 'IBM Plex Mono', monospace;
+      color: var(--ice);
+      font-weight: 600;
+    }
+
+    /* Section titles */
+    .sec-title {
+      margin: 34px 0 12px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .sec-sub {
+      margin: -6px 0 18px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Download cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .card-featured {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: linear-gradient(170deg, rgba(56, 189, 248, 0.08), var(--surface) 58%);
+    }
+    .card .tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ice);
+    }
+    .card h3 {
+      margin: 4px 0 6px;
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .meta-size {
+      margin-top: 10px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: #d4d4d8;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #000000;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 800;
+      transition: opacity 0.15s ease;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.09);
+      color: #ffffff;
+      border: 1px solid var(--border);
+    }
+
+    /* Features grid */
+    .feat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 12px;
+    }
+    .feat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .feat h3 {
+      margin: 0 0 5px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .feat p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Security / Unsigned alerts */
+    .notice {
+      margin-top: 26px;
+      background: #131110;
+      border: 1px solid rgba(251, 191, 36, 0.36);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .notice h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      color: #fde68a;
+    }
+    .notice p, .notice li {
+      font-size: 13.5px;
+      color: #e4e4e7;
+    }
+    .notice-cols {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .notice-box {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .notice-box strong.platform {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 13px;
+      color: #ffffff;
+    }
+    .notice ol {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .ios-box {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .ios-box h3 { margin: 0 0 6px; font-size: 16px; }
+    .ios-box p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    .hashes {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      overflow-x: auto;
+    }
+    .hashes h3 { margin: 0 0 12px; font-size: 15px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    th { color: var(--muted); font-weight: 600; }
+    code {
+      font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: #e4e4e7;
+      word-break: break-all;
+    }
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <img src="./icon.png" alt="EarthQuake" class="app-icon" />
+        <div>
+          <h1>EarthQuake</h1>
+          <p>Reprodutor de música sem anúncios · Offline · Mixer &amp; EQ</p>
+        </div>
+      </div>
+      <div class="hup-badge">
+        <img src="./hup-logo.png" alt="HUP" />
+        <span>High Under Productions</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="pill-row">
+          <span class="ver"><span class="dot"></span> Versão Final v1.4.0</span>
+          <span class="ver">Sem anúncios · Sem conta obrigatória</span>
+        </div>
+        <h2>Seu som no controle total. No PC e no celular.</h2>
+        <p>
+          O <strong>EarthQuake</strong> é um reprodutor de música independente desenvolvido pela
+          <strong>High Under Productions (HUP)</strong>. Escute sem anúncios, baixe faixas para ouvir
+          offline, ative mixagens contínuas estilo DJ nas suas playlists e molde o áudio com equalizador de 10 bandas.
+        </p>
+        <div class="hero-actions">
+          <a class="hero-btn hero-btn-primary" href="#downloads">Baixar Agora (PC e Android)</a>
+          <a class="hero-btn hero-btn-outline" href="#aviso-seguranca">Sobre o aviso no Android / PC</a>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <div class="hero-card-head">
+          <img src="./icon.png" alt="EarthQuake" />
+          <div>
+            <strong>EarthQuake v1.4.0</strong>
+            <span>Compilação verificada · 0 ameaças</span>
+          </div>
+        </div>
+        <ul class="spec-list">
+          <li><span>Windows (PC x64)</span><span>Win 10 / 11</span></li>
+          <li><span>Celular Android</span><span>Android 7.0+</span></li>
+          <li><span>iPhone / iPad (Web App)</span><span>Safari Tela Cheia</span></li>
+          <li><span>Windows Defender</span><span>0 ameaças</span></li>
+        </ul>
+      </aside>
+    </section>
+
+    <section id="sobre">
+      <h2 class="sec-title">O básico do EarthQuake</h2>
+      <p class="sec-sub">Feito para abrir rápido, tocar limpo e não atrapalhar você com propaganda.</p>
+      <div class="feat-grid">
+        <div class="feat">
+          <h3>100% Sem Anúncios e Direto</h3>
+          <p>Escolha seu idioma, selecione seus artistas favoritos (ou pule) e já comece a ouvir sem precisar criar conta.</p>
+        </div>
+        <div class="feat">
+          <h3>Modo Offline &amp; Exportação</h3>
+          <p>Baixe músicas para ouvir sem internet na aba Biblioteca e exporte faixas ou playlists inteiras para arquivos no aparelho.</p>
+        </div>
+        <div class="feat">
+          <h3>Playlist Mixada (AutoMix DJ)</h3>
+          <p>Ative "Mixar Playlist" com um toque para ligar transições suaves entre músicas, ajuste BPM e crie sua própria sequência.</p>
+        </div>
+        <div class="feat">
+          <h3>EQ de 10 Bandas &amp; Presets Unificados</h3>
+          <p>Combine presets prontos (Trap 808, Funk/MTG, Som de Carro, Slowed + Reverb, 8D) com os seus presets exportáveis por código.</p>
+        </div>
+        <div class="feat">
+          <h3>Letras Sincronizadas &amp; Clipe</h3>
+          <p>Acompanhe letras linha a linha com ajuste de tempo, alterne para o Clipe Oficial em tela cheia ou use o Visualizer dinâmico.</p>
+        </div>
+        <div class="feat">
+          <h3>Leve em Qualquer Celular</h3>
+          <p>Decodificação otimizada sem distorcer vocais, cache inteligente e bypass automático de filtros quando o som está original.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="downloads">
+      <h2 class="sec-title">Downloads Oficiais (v1.4.0)</h2>
+      <p class="sec-sub">Escolha a versão para o seu dispositivo abaixo:</p>
+      <div class="grid">
+        <article class="card card-featured">
+          <div>
+            <div class="tag">Android 7.0+ · Universal</div>
+            <h3>APK Android (.apk)</h3>
+            <p>Instalador único para celulares Android com player em segundo plano, Bluetooth e mixagem.</p>
+            <div class="meta-size">2,46 MB · Assinado HUP</div>
+          </div>
+          <a class="btn" href="https://github.com/rvk4prodd/earthquake/releases/download/v1.4.0/EarthQuake-v1.4.0-android.apk">
+            Baixar APK Android
+          </a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="tag">Windows · Recomendado</div>
+            <h3>Instalador PC (.exe)</h3>
+            <p>Instala no Windows 10/11 (64 bits) com atalho na Área de Trabalho e no Menu Iniciar.</p>
+            <div class="meta-size">106,4 MB · Win x64</div>
+          </div>
+          <a class="btn" href="https://github.com/rvk4prodd/earthquake/releases/download/v1.4.0/EarthQuake-1.4.0-win-setup.exe">
+            Baixar Instalador
+          </a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="tag">Windows · Sem Instalação</div>
+            <h3>Portátil PC (.exe)</h3>
+            <p>Um único executável que roda direto sem instalar nada no sistema.</p>
+            <div class="meta-size">90,6 MB · Win x64</div>
+          </div>
+          <a class="btn" href="https://github.com/rvk4prodd/earthquake/releases/download/v1.4.0/EarthQuake-1.4.0-win-portable.exe">
+            Baixar Portátil
+          </a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="tag">Windows · Máxima Compatibilidade AV</div>
+            <h3>Pacote ZIP (.zip)</h3>
+            <p>Pasta descompactável direta — ideal se algum antivírus bloquear empacotador único.</p>
+            <div class="meta-size">135,9 MB · Win x64</div>
+          </div>
+          <a class="btn btn-secondary" href="https://github.com/rvk4prodd/earthquake/releases/download/v1.4.0/EarthQuake-1.4.0-win-x64.zip">
+            Baixar ZIP x64
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section id="aviso-seguranca" class="notice">
+      <h3>Por que o Android ou o Windows avisam "App não seguro / App bloqueado"?</h3>
+      <p>
+        Esse aviso <strong>não significa que o EarthQuake tem vírus</strong>. Ele acontece exclusivamente porque o projeto é
+        distribuído de forma independente pela <strong>High Under Productions (HUP)</strong>, fora da Google Play Store e sem
+        certificados pagos de assinatura comercial (Google Play Console / Microsoft Authenticode EV).
+        Todo arquivo baixado fora da Play Store dispara essa checagem automática de "desenvolvedor desconhecido".
+      </p>
+      <div class="notice-cols">
+        <div class="notice-box">
+          <strong class="platform">Como instalar no Android (Play Protect):</strong>
+          <p>O APK usa permissões padrão de player (Internet, Notificação de mídia, Áudio/Bluetooth e Segundo Plano).</p>
+          <ol>
+            <li>Ao baixar o <code>.apk</code>, toque em <strong>Baixar mesmo assim</strong> se o navegador perguntar.</li>
+            <li>Ao abrir, se pedir permissão, toque em <strong>Configurações</strong> &rarr; ative <strong>Permitir desta fonte</strong>.</li>
+            <li>Se aparecer janela do <strong>Google Play Protect</strong> ("App não reconhecido / pode ser nocivo"), toque em <strong>Mais detalhes</strong> &rarr; <strong>Instalar assim mesmo</strong>.</li>
+          </ol>
+        </div>
+
+        <div class="notice-box">
+          <strong class="platform">Como abrir no Windows (SmartScreen):</strong>
+          <p>Todos os executáveis foram verificados no <strong>Windows Defender</strong> com resultado <strong>0 ameaças</strong>.</p>
+          <ol>
+            <li>Se aparecer a tela azul <em>"O Windows protegeu o computador"</em>, clique em <strong>Mais informações</strong>.</li>
+            <li>Clique em <strong>Executar assim mesmo</strong>.</li>
+            <li>Se preferir evitar o empacotador portátil, baixe o <strong>Pacote ZIP</strong> acima e abra <code>EarthQuake.exe</code>.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="ios-box">
+      <h3>iOS (iPhone e iPad) — Tela Cheia sem alertas</h3>
+      <p>
+        Compilar <code>.ipa</code> nativo exige hardware macOS com Xcode e assinatura paga da Apple. Para usar hoje no iPhone/iPad
+        em tela cheia e sem nenhum aviso de segurança: abra a versão Web no <strong>Safari</strong>, toque em
+        <strong>Compartilhar</strong> e escolha <strong>Adicionar à Tela de Início</strong>.
+      </p>
+    </section>
+
+    <section class="hashes">
+      <h3>Verificação de Integridade SHA-256 (v1.4.0 Final)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Arquivo</th>
+            <th>Tamanho</th>
+            <th>SHA-256 Oficial</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>EarthQuake-v1.4.0-android.apk</td>
+            <td>2.574.997 B</td>
+            <td><code>0ac7cb28ace7e0c3f7144afc0f5580a7f5499ce10875afc34a97d7f1b5e3eeeb</code></td>
+          </tr>
+          <tr>
+            <td>EarthQuake-1.4.0-win-setup.exe</td>
+            <td>111.582.742 B</td>
+            <td><code>92f8da14a917c40f4258415c692f0304b148749c9f4ba7390735002de1ea8615</code></td>
+          </tr>
+          <tr>
+            <td>EarthQuake-1.4.0-win-portable.exe</td>
+            <td>95.000.461 B</td>
+            <td><code>2b63016c8b703d6e0a230eebdf8422ba1e4dad5c778ee105f70961d5ddd0fc98</code></td>
+          </tr>
+          <tr>
+            <td>EarthQuake-1.4.0-win-x64.zip</td>
+            <td>142.514.866 B</td>
+            <td><code>e11c8c89720368a771f5bd1f0ce800578ede3b6d8f6530043565e6f43e728450</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 High Under Productions (HUP). Todos os direitos reservados.</span>
+      <span>Redistribuição não autorizada estritamente proibida.</span>
+    </footer>
+  </div>
+</body>
+</html>

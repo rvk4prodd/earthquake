@@ -1,0 +1,14 @@
+EarthQuake — Proprietary Audio Software
+Copyright © 2026 High Under Productions (HUP).
+All Rights Reserved.
+
+PROPRIETARY LICENSE NOTICE
+1. Ownership: The EarthQuake software, including its source code, compiled desktop
+   and Android binaries, DSP audio engine, AutoMix algorithms, UI design, and
+   brand assets ("Software"), is the exclusive intellectual property of High Under
+   Productions (HUP).
+2. Restrictions: Unauthorized copying, decompilation, reverse engineering,
+   disassembly, redistribution, sublicensing, or commercial exploitation of this
+   Software, in whole or in part, is strictly prohibited without prior written
+   authorization from High Under Productions (HUP).
+3. No Warranty: Provided "AS IS" without warranty of any kind.

@@ -1,0 +1,125 @@
+{
+  "name": "earthquake-music",
+  "version": "1.4.0",
+  "description": "EarthQuake by HUP (High Under Productions) — Reprodutor de música sem anúncios com modo offline, mixer DJ em tempo real, EQ de 10 bandas e efeitos para PC e Android.",
+  "main": "dist-electron/main.cjs",
+  "author": "High Under Productions (HUP)",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n SERVER,WEB -c cyan,magenta \"tsx watch server/index.ts\" \"vite\"",
+    "dev:server": "tsx watch server/index.ts",
+    "dev:web": "vite",
+    "typecheck": "tsc --noEmit",
+    "lint:ui": "npx --yes impeccable detect src/",
+    "obfuscate": "node scripts/obfuscate.mjs",
+    "build:obfuscated": "powershell -Command \"$env:EARTHQUAKE_OBFUSCATE='1'; npm run build; if ($LASTEXITCODE -eq 0) { node scripts/obfuscate.mjs }\"",
+    "build:web": "vite build",
+    "build:server": "esbuild server/index.ts --bundle --platform=node --target=node20 --format=cjs --outfile=dist-electron/server.cjs --external:electron",
+    "build:electron": "esbuild electron/main.ts --bundle --platform=node --target=node20 --format=cjs --outfile=dist-electron/main.cjs --external:electron && esbuild electron/preload.ts --bundle --platform=node --target=node20 --format=cjs --outfile=dist-electron/preload.cjs --external:electron",
+    "build": "npm run build:web && npm run build:server && npm run build:electron",
+    "electron:dev": "concurrently -k -n SERVER,WEB,ELECTRON -c cyan,magenta,yellow \"tsx watch server/index.ts\" \"vite\" \"wait-on http://localhost:5173 && npm run build:electron && electron .\"",
+    "electron:start": "npm run build && electron .",
+    "electron:dist": "npm run build && electron-builder --win",
+    "electron:dir": "npm run build && electron-builder --win --dir",
+    "android:sync": "npm run build:web && npx cap sync android",
+    "android:apk": "npm run android:sync && powershell -Command \"$env:ANDROID_HOME='$env:LOCALAPPDATA\\Android\\Sdk'; Set-Location android; .\\gradlew.bat assembleDebug\""
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.2.0",
+    "@capacitor/core": "^7.2.0",
+    "cors": "^2.8.5",
+    "dexie": "^4.0.11",
+    "express": "^4.21.2",
+    "hls.js": "^1.6.15",
+    "lucide-react": "^0.487.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "youtubei.js": "^16.0.1",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.2.0",
+    "@tailwindcss/vite": "^4.1.4",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.1",
+    "@types/node": "^22.14.1",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "concurrently": "^9.1.2",
+    "electron": "^35.2.0",
+    "electron-builder": "^26.0.12",
+    "esbuild": "^0.25.2",
+    "javascript-obfuscator": "^5.10.1",
+    "tailwindcss": "^4.1.4",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.2",
+    "wait-on": "^8.0.3"
+  },
+  "build": {
+    "appId": "com.earthquake.music",
+    "productName": "EarthQuake",
+    "copyright": "Copyright © 2026 High Under Productions (HUP). All Rights Reserved.",
+    "asar": true,
+    "asarUnpack": [
+      "build-resources/**"
+    ],
+    "directories": {
+      "output": "release",
+      "buildResources": "build-resources"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "build-resources/**/*",
+      "LICENSE.txt",
+      "package.json",
+      "!dist/**/*.map",
+      "!dist-electron/**/*.map"
+    ],
+    "extraMetadata": {
+      "main": "dist-electron/main.cjs",
+      "author": "High Under Productions (HUP)",
+      "license": "UNLICENSED"
+    },
+    "win": {
+      "legalTrademarks": "High Under Productions (HUP)",
+      "requestedExecutionLevel": "asInvoker",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build-resources/icon.ico"
+    },
+    "portable": {
+      "artifactName": "EarthQuake-${version}-win-portable.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "uninstallDisplayName": "EarthQuake",
+      "artifactName": "EarthQuake-${version}-win-setup.${ext}"
+    }
+  }
+}
