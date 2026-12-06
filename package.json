@@ -1,6 +1,6 @@
 {
   "name": "earthquake-music",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "description": "EarthQuake by HUP (High Under Productions) — Reprodutor de música sem anúncios com modo offline, mixer DJ em tempo real, EQ de 10 bandas e efeitos para PC e Android.",
   "main": "dist-electron/main.cjs",
   "author": "High Under Productions (HUP)",
