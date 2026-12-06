@@ -1,6 +1,6 @@
 {
-  "version": "1.4.3",
-  "updatedAt": "2026-12-06T13:45:00Z",
+  "version": "1.4.4",
+  "updatedAt": "2026-12-06T14:20:00Z",
   "providerPriority": ["youtube", "deezer", "soundcloud"],
   "youtube": {
     "webRemix": {
