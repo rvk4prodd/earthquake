@@ -1,6 +1,6 @@
 {
   "name": "earthquake-music",
-  "version": "1.4.5",
+  "version": "2.0.0",
   "description": "EarthQuake by HUP (High Under Productions) — Reprodutor de música sem anúncios com modo offline, mixer DJ em tempo real, EQ de 10 bandas e efeitos para PC e Android.",
   "main": "dist-electron/main.cjs",
   "author": "High Under Productions (HUP)",
@@ -24,11 +24,14 @@
     "electron:dist": "npm run build && electron-builder --win",
     "electron:dir": "npm run build && electron-builder --win --dir",
     "android:sync": "npm run build:web && npx cap sync android",
-    "android:apk": "npm run android:sync && powershell -Command \"$env:ANDROID_HOME='$env:LOCALAPPDATA\\Android\\Sdk'; Set-Location android; .\\gradlew.bat assembleDebug\""
+    "android:apk": "npm run android:sync && powershell -Command \"$env:ANDROID_HOME='$env:LOCALAPPDATA\\Android\\Sdk'; Set-Location android; .\\gradlew.bat assembleDebug\"",
+    "test:catalog": "tsx --test tests/catalog.test.ts",
+    "test:mix": "tsx --test tests/mix.test.ts"
   },
   "dependencies": {
     "@capacitor/android": "^7.2.0",
     "@capacitor/core": "^7.2.0",
+    "@supabase/supabase-js": "2.120.0",
     "cors": "^2.8.5",
     "dexie": "^4.0.11",
     "express": "^4.21.2",
